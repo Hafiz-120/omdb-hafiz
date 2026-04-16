@@ -99,7 +99,34 @@
   <!-- Template JS File -->
   <script src="{{ asset('assets/js/scripts.js')}}"></script>
   <script src="{{ asset('assets/js/custom.js')}}"></script>
-   
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  @if (@session()->has('success'))
+  <script>
+    Swal.fire({
+      text: "{{ session()->get('success')}}",
+      icon: "success",
+      toast: true,
+      position: 'top-end',
+      showComfirmButton: false,
+      timer:3000
+    })
+  </script>
+  @endif 
+
+   @if (@session()->has('error'))
+  <script>
+    Swal.fire({
+      text: "{{ session()->get('error')}}",
+      icon: "error",
+      toast: true,
+      position: 'top-end',
+      showComfirmButton: false,
+      timer:3000
+    })
+  </script>
+  @endif 
+
   <script>
     const year = document.getElementById('year');
     year.innerHTML = new Date().getFullYear();

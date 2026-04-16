@@ -27,6 +27,6 @@
             </div>
           </div>
     </div>
-  </section>
+  </section> 
 </div>
 @include('template.footer')
