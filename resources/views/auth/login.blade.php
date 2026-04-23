@@ -40,13 +40,14 @@
               <div class="card-header"><h4>Login</h4></div>
 
               <div class="card-body">
-                <form method="POST" action="#" class="needs-validation" novalidate="">
+                <form method="POST" action="{{route('signin')}}" class="needs-validation" novalidate="">
+                  @csrf
                   <div class="form-group">
                     <label for="email">Email</label>
-                    <input id="email" type="email" class="form-control" name="email" tabindex="1" required autofocus>
-                    <div class="invalid-feedback">
-                      Please fill in your email
-                    </div>
+                    <input  type="email" class="form-control" name="email" tabindex="1" required autofocus>
+                    @error('email')
+                       <span class="text-sm text-danger">{{$message}}</span>
+                    @enderror
                   </div>
 
                   <div class="form-group">
@@ -54,16 +55,15 @@
                     	<label for="password" class="control-label">Password</label>
                     </div>
                     </div>
-                    <input id="password" type="password" class="form-control" name="password" tabindex="2" required>
-                    <div class="invalid-feedback">
-                      please fill in your password
-                    </div>
+                    <input type="password" class="form-control" name="password" tabindex="2" required>
+                    @error('password')
+                       <span class="text-sm text-danger">{{$message}}</span>
+                    @enderror
                   </div>
                   <div class="form-group">
-                    <a href="{{url('/dashboard')}}" class="btn btn-primary btn-lg btn-block" tabindex="4">Login</a>
-                    <!--<button type="submit" class="btn btn-primary btn-lg btn-block" tabindex="4">
+                    <button type="submit" class="btn btn-primary btn-lg btn-block" tabindex="4">
                       Login
-                    </button>-->
+                    </button>
                   </div>
                 </form>
                 
@@ -99,8 +99,8 @@
   <!-- Template JS File -->
   <script src="{{ asset('assets/js/scripts.js')}}"></script>
   <script src="{{ asset('assets/js/custom.js')}}"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   @if (@session()->has('success'))
   <script>
     Swal.fire({

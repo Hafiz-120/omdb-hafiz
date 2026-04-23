@@ -40,13 +40,13 @@
               <div class="card-header"><h4>Register</h4></div>
 
               <div class="card-body">
-                <form method="POST" action="{{url('/register')}}">
+                <form method="POST" action="{{ route ('signup')}}">
                   @csrf
                   <div class="form-group">
                       <label for="full_name">Full Name</label>
                       <input id="full_name" type="text" class="form-control" name="name" autofocus>
                       @error('name')
-                        <span class="text-danger text-sm">{{ $massage }}</span>
+                        <span class="text-danger text-sm">{{ $message }}</span>
                       @enderror
                   </div>
 
@@ -54,7 +54,7 @@
                     <label for="email">Email</label>
                     <input id="email" type="email" class="form-control" name="email">
                     @error('email')
-                        <span class="text-danger text-sm">{{ $massage }}</span>
+                        <span class="text-danger text-sm">{{ $message }}</span>
                       @enderror
                   </div>
 
@@ -62,10 +62,9 @@
                     <div class="form-group col-6">
                       <label for="password" class="d-block">Password</label>
                       <input id="password" type="password" class="form-control pwstrength" data-indicator="pwindicator" name="password">
-                      <div id="pwindicator" class="pwindicator">
-                        <div class="bar"></div>
-                        <div class="label"></div>
-                      </div>
+                     @error('password')
+                        <span class="text-danger text-sm">{{ $message }}</span>
+                      @enderror
                     </div>
                     <div class="form-group col-6">
                       <label for="password2" class="d-block">Password Confirmation</label>
@@ -120,7 +119,7 @@
     })
   </script>
   @endif
-
+   
    @if (@session()->has('error'))
   <script>
     Swal.fire({
@@ -132,7 +131,7 @@
       timer:3000
     })
   </script>
-  @endif
+  @endif 
 
   <!-- Template JS File -->
   <script src="{{ asset('assets/js/scripts.js')}}"></script>
