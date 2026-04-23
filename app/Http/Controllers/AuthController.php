@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Services\AuthService;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
@@ -35,8 +36,8 @@ class AuthController extends Controller
             //     'email'     => 'required|email|unique:users',
             //     'password'  => 'required|min:8'
             // ]);
-            
-            
+
+ 
 
 
             $response =  User::create([

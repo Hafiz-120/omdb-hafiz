@@ -37,7 +37,7 @@
             </div>
 
             <div class="card card-primary">
-              <div class="card-header"><h4>Regi        ster</h4></div>
+              <div class="card-header"><h4>Register</h4></div>
 
               <div class="card-body">
                 <form method="POST" action="{{url('/register')}}">
@@ -73,7 +73,7 @@
                     </div>
                   </div>
 
-                 
+
                   <div class="form-group">
                     <button type="submit" class="btn btn-primary btn-lg btn-block">
                       Register
@@ -99,7 +99,7 @@
   <script src="{{ asset('assets/modules/nicescroll/jquery.nicescroll.min.js')}}"></script>
   <script src="{{ asset('assets/modules/moment.min.js')}}"></script>
   <script src="{{ asset('assets/js/stisla.js')}}"></script>
-  
+
   <!-- JS Libraies -->
   <script src="{{ asset('assets/modules/jquery-pwstrength/jquery.pwstrength.min.js')}}"></script>
   <script src="{{ asset('assets/modules/jquery-selectric/jquery.selectric.min.js')}}"></script>
@@ -107,6 +107,33 @@
   <!-- Page Specific JS File -->
   <script src="{{ asset('assets/js/page/auth-register.js')}}"></script>
   
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> 
+  @if (@session()->has('success'))
+  <script>
+    Swal.fire({
+      text: "{{ session()->get('success')}}",
+      icon: "success",
+      toast: true,
+      position: 'top-end',
+      showComfirmButton: false,
+      timer:3000
+    })
+  </script>
+  @endif
+
+   @if (@session()->has('error'))
+  <script>
+    Swal.fire({
+      text: "{{ session()->get('error')}}",
+      icon: "error",
+      toast: true,
+      position: 'top-end',
+      showComfirmButton: false,
+      timer:3000
+    })
+  </script>
+  @endif
+
   <!-- Template JS File -->
   <script src="{{ asset('assets/js/scripts.js')}}"></script>
   <script src="{{ asset('assets/js/custom.js')}}"></script>
