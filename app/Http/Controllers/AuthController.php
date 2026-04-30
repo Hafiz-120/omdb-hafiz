@@ -74,7 +74,7 @@ class AuthController extends Controller
             if (!$response) {
                 return redirect()->back()->with('error', 'Kredensial tidak valid!');
             }
-            return redirect('/controlpanel')->with('success', 'Login berhasil');
+            return redirect('controlpanel/dashboard')->with('success', 'Login berhasil');
         } catch (\Throwable $th) {
             Log::error('Error during login: ' . $th->getMessage(), [
                 'line'      => $th->getLine(),
@@ -83,6 +83,20 @@ class AuthController extends Controller
             ]);
 
             return redirect()->back()->with('error', 'Terjadi kesalahan');
+        }
+    }
+    public function logout()
+    {
+        try{
+            session()->flush();
+            return redirect("/")->with('success', 'Anda telah keluar');
+        } catch(\Throwable $th){
+            Log::error([
+                'line'      => $th->getLine(),
+                'file'      => $th->getFile(),
+                'message'   => $th->getMessage(),
+            ]);
+            return redirect()->back()->with('error', 'Terjadi Kesalahan');
         }
     }
 }

@@ -1,4 +1,4 @@
- <?php
+<?php
 
 namespace App\Services;
 
@@ -40,6 +40,7 @@ class AuthService
             return false;
         }
     }
+    
 }
 
 ?>
