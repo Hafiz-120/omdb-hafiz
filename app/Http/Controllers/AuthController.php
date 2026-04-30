@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use App\Services\AuthService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
@@ -30,47 +29,42 @@ class AuthController extends Controller
 
     public function register_process(Request $request)
     {
-        //try {
-            $validated = $request->validate([
-                'name'      => ['required'],
-                'email'     => ['required', 'email', 'unique:users'],
-                'password'  => ['required','confirmed']
-            ],[
-                'name.required' => 'Nama wajib diisi',
-                'email.required' => 'Email wajib diisi',
-                'email.email' => 'Email tidak valid',
-                'email.unique' => 'Email sudah terdaftar',
-                'password.required' => 'Password wajib diisi',
-                'password.confirmed' => 'Konfirmasi password tidak cocok'
-                ]);
+        $validated = $request->validate([
+            'name'      => ['required'],
+            'email'     => ['required', 'email', 'unique:users'],
+            'password'  => ['required',
+                            'confirmed',
+                            Password::min(8),
+                            ]
+        ]);
 
         try {
             $response = $this->authService->register($validated);
             if (!$response) {
                 return redirect()->back()->with('error', 'Registrasi gagal');
             }
+
             return redirect()->route('login')->with('success', 'Registrasi berhasil');
         } catch (\Throwable $th) {
-            Log::error([
+            Log::error('Error during registration: ' . $th->getMessage(), [
                 'line'      => $th->getLine(),
                 'file'      => $th->getFile(),
                 'message'   => $th->getMessage()
             ]);
 
-            return redirect()->back()->with('error', 'Terjadi kesalahan saat registrasi');
+            return redirect()->back()->with('error', 'Terjadi kesalahan');
         }
     }
 
-        public function login(Request $request)
-
+    public function login(Request $request)
     {
         $validated = $request->validate([
             'email'     => ['required', 'email', 'exists:users'],
             'password'  => ['required']
         ],[
-            'email.required'     => 'Email wajib diisi',
-            'email.email'       => 'Email tidak valid',
-            'email.exists'      => 'Email tidak terdaftar',
+            'email.required' => 'Email wajib diisi',
+            'email.email'    => 'Email tidak valid',
+            'email.exists'    => 'Email tidak terdaftar',
             'password.required' => 'Password wajib diisi'
         ]);
 
@@ -78,18 +72,17 @@ class AuthController extends Controller
             $response = $this->authService->login($validated);
 
             if (!$response) {
-                return redirect()->back()->with('error', 'Kredensial tidak valid');
+                return redirect()->back()->with('error', 'Kredensial tidak valid!');
             }
-            return redirect('/panel.control')->with('success', 'Login berhasil');
+            return redirect('/controlpanel')->with('success', 'Login berhasil');
         } catch (\Throwable $th) {
-            Log::error('Auth controller login failed', [
+            Log::error('Error during login: ' . $th->getMessage(), [
                 'line'      => $th->getLine(),
                 'file'      => $th->getFile(),
-                'message'   => $th->getMessage()
+                'message'   => $th->getMessage(),
             ]);
-            return redirect()->back()->with('error', 'Terjadi kesalahan saat login');
+
+            return redirect()->back()->with('error', 'Terjadi kesalahan');
+        }
     }
-}
-
-
 }

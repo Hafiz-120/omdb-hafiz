@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
-  <title>Login &mdash; Stisla</title>
+  <title>Login &mdash; OMDB</title>
 
   <!-- General CSS Files -->
   <link rel="stylesheet" href="{{ asset('assets/modules/bootstrap/css/bootstrap.min.css')}}">
@@ -15,16 +15,6 @@
   <!-- Template CSS -->
   <link rel="stylesheet" href="{{ asset('assets/css/style.css')}}">
   <link rel="stylesheet" href="{{ asset('assets/css/components.css')}}">
-<!-- Start GA -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-94034622-3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-94034622-3');
-</script>
-<!-- /END GA --></head>
 
 <body>
   <div id="app">
@@ -40,13 +30,13 @@
               <div class="card-header"><h4>Login</h4></div>
 
               <div class="card-body">
-                <form method="POST" action="{{route('signin')}}" class="needs-validation" novalidate="">
-                  @csrf
+                <form method="POST" action="{{ route('signin')}}" class="needs-validation" novalidate="">
+                    @csrf
                   <div class="form-group">
                     <label for="email">Email</label>
-                    <input  type="email" class="form-control" name="email" tabindex="1" required autofocus>
+                    <input type="email" class="form-control" name="email" tabindex="1">
                     @error('email')
-                       <span class="text-sm text-danger">{{$message}}</span>
+                        <span class="text-sm text-danger">{{ $message }}</span>
                     @enderror
                   </div>
 
@@ -54,25 +44,23 @@
                     <div class="d-block">
                     	<label for="password" class="control-label">Password</label>
                     </div>
-                    </div>
-                    <input type="password" class="form-control" name="password" tabindex="2" required>
+                    <input type="password" class="form-control" name="password" tabindex="2">
                     @error('password')
-                       <span class="text-sm text-danger">{{$message}}</span>
+                        <span class="text-sm text-danger">{{ $message }}</span>
                     @enderror
                   </div>
+
                   <div class="form-group">
                     <button type="submit" class="btn btn-primary btn-lg btn-block" tabindex="4">
                       Login
                     </button>
                   </div>
                 </form>
-                
-                </div>
 
               </div>
             </div>
             <div class="mt-5 text-muted text-center">
-              Don't have an account? <a href="{{url('/register')}}">Create One</a>
+              Don't have an account? <a href="{{ url('/register') }}">Create One</a>
             </div>
             <div class="simple-footer">
               Copyright &copy; Stisla <span id="year"></span>
@@ -91,41 +79,41 @@
   <script src="{{ asset('assets/modules/nicescroll/jquery.nicescroll.min.js')}}"></script>
   <script src="{{ asset('assets/modules/moment.min.js')}}"></script>
   <script src="{{ asset('assets/js/stisla.js')}}"></script>
-  
+
   <!-- JS Libraies -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <!-- Page Specific JS File -->
-  
+
   <!-- Template JS File -->
   <script src="{{ asset('assets/js/scripts.js')}}"></script>
   <script src="{{ asset('assets/js/custom.js')}}"></script>
 
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  @if (@session()->has('success'))
+  @if(session()->has('success'))
   <script>
     Swal.fire({
-      text: "{{ session()->get('success')}}",
-      icon: "success",
-      toast: true,
-      position: 'top-end',
-      showComfirmButton: false,
-      timer:3000
+        text: "{{ session()->get('success') }}",
+        icon: 'success',
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000
     })
   </script>
-  @endif 
+  @endif
 
-   @if (@session()->has('error'))
+  @if(session()->has('error'))
   <script>
     Swal.fire({
-      text: "{{ session()->get('error')}}",
-      icon: "error",
-      toast: true,
-      position: 'top-end',
-      showComfirmButton: false,
-      timer:3000
+        text: "{{ session()->get('error') }}",
+        icon: 'error',
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 3000
     })
   </script>
-  @endif 
+  @endif
 
   <script>
     const year = document.getElementById('year');
