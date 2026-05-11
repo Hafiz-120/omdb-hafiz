@@ -35,14 +35,31 @@
             <div class="login-brand">
               <img src="{{ asset('assets/img/stisla-fill.svg')}}" alt="logo" width="100" class="shadow-light rounded-circle">
             </div>
+            <div class="text-center mb-3">
+                <div class="dropdown d-inline-block">
+                    <button class="btn btn-outline-primary btn-sm dropdown-toggle" type="button" data-toggle="dropdown">
+                        <i class="fas fa-globe"></i>
+                        {{ app()->getLocale() == 'id' ? 'ID' : 'EN' }}
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="{{ url('lang', 'en') }}" class="dropdown-item">
+                            English
+                        </a>
+                        <a href="{{ url('lang', 'id') }}" class="dropdown-item">
+                            Bahasa Indonesia
+                        </a>
+                    </div>
+                </div>
+            </div>
+
 
             <div class="card card-primary">
-              <div class="card-header"><h4>Register</h4></div>
+              <div class="card-header"><h4>{{__('register') }}</h4></div>
               <div class="card-body">
                 <form method="POST" action="{{ route('signup') }}">
                     @csrf
                   <div class="form-group">
-                    <label for="name">Full Name</label>
+                    <label for="name">{{__('Full Name') }}</label>
                     <input id="name" type="text" class="form-control" name="name">
                     @error('name')
                         <span class="text-danger text-sm">{{ $message }}</span>
@@ -50,7 +67,7 @@
                   </div>
 
                   <div class="form-group">
-                    <label for="email">Email</label>
+                    <label for="email">{{__('email') }}</label>
                     <input id="email" type="email" class="form-control" name="email">
                     @error('email')
                         <span class="text-danger text-sm">{{ $message }}</span>
@@ -59,7 +76,7 @@
 
                   <div class="row">
                     <div class="form-group col-6">
-                      <label for="password" class="d-block">Password</label>
+                      <label for="password" class="d-block">{{__('password') }}</label>
                       <input id="password" type="password" class="form-control pwstrength" data-indicator="pwindicator" name="password">
                       <div id="pwindicator" class="pwindicator">
                         <div class="bar"></div>
@@ -70,21 +87,21 @@
                         @enderror
                     </div>
                     <div class="form-group col-6">
-                      <label for="password2" class="d-block">Password Confirmation</label>
+                      <label for="password2" class="d-block">{{__('Password Confirmation') }}</label>
                       <input id="password2" type="password" class="form-control" name="password_confirmation">
                     </div>
                   </div>
 
                   <div class="form-group">
                     <button type="submit" class="btn btn-primary btn-lg btn-block">
-                      Register
+                       {{__('register') }}
                     </button>
                   </div>
                 </form>
               </div>
             </div>
             <div class="mt-5 text-muted text-center">
-              Already have an account? <a href="{{ route('login') }}">Login here</a>
+              {{__('Already have an account?') }} <a href="{{ route('login') }}">{{__('Login here') }}</a>
             </div>
             <div class="simple-footer">
               Copyright &copy; Stisla <span id="year"></span>
