@@ -5,7 +5,7 @@ use App\Http\Controllers\PanelControl\DashboardController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
-//swith language
+//swith language a
 Route::get('lang/{locale}', function ($locale) {
     if (in_array($locale, ['en', 'id'])) {
         session(['locale' => $locale]);
